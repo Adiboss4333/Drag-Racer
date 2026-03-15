@@ -1,0 +1,12 @@
+[gd_resource type="GradientTexture2D" load_steps=2 format=3 uid="uid://c3wotphlv2sb3"]
+
+[sub_resource type="Gradient" id="Gradient_dgygx"]
+offsets = PackedFloat32Array(0, 0.62666667, 1)
+colors = PackedColorArray(0.95686275, 0.38431373, 0, 1, 0.8500279, 0.3379303, 3.85046e-07, 1, 0.36222854, 0.36222854, 0.36222854, 0)
+
+[resource]
+gradient = SubResource("Gradient_dgygx")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
