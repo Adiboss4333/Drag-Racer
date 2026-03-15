@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://c8smytiuh6r2j"]
+
+[ext_resource type="Script" uid="uid://dilb3nl62tsfm" path="res://Scripts/car_model.gd" id="1_mey2n"]
+[ext_resource type="Shader" uid="uid://frhf2gcsatxn" path="res://Shaders/car_model.gdshader" id="2_0tv25"]
+[ext_resource type="Texture2D" uid="uid://ci20awdy2g8tl" path="res://Images/Cars/mustangGt/body.png" id="2_mey2n"]
+[ext_resource type="Texture2D" uid="uid://bykelbi3qvtj6" path="res://Images/Cars/mustangGt/tire front.png" id="3_0tv25"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0tv25"]
+shader = ExtResource("2_0tv25")
+shader_parameter/global_tint = Color(0.8, 0.3, 0.9, 1)
+
+[node name="CarModel" type="Node2D"]
+material = SubResource("ShaderMaterial_0tv25")
+skew = 0.2443461
+script = ExtResource("1_mey2n")
+
+[node name="Body" type="Sprite2D" parent="."]
+use_parent_material = true
+scale = Vector2(0.27765185, 0.32614353)
+texture = ExtResource("2_mey2n")
+
+[node name="FrontWheel" type="Sprite2D" parent="."]
+use_parent_material = true
+position = Vector2(210.70499, 69.05111)
+scale = Vector2(0.27204153, 0.3)
+texture = ExtResource("3_0tv25")
+
+[node name="BackWheel" type="Sprite2D" parent="."]
+use_parent_material = true
+position = Vector2(-184.99164, 65.95926)
+scale = Vector2(0.272, 0.3)
+texture = ExtResource("3_0tv25")

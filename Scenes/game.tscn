@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://dy6ewtqnh4swj"]
+
+[ext_resource type="PackedScene" uid="uid://c0dm10l3dyfel" path="res://Scenes/car.tscn" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://rxts2mn3ouns" path="res://Scripts/game.gd" id="1_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://cjgdqlovavljt" path="res://Scenes/track.tscn" id="2_3dryh"]
+[ext_resource type="PackedScene" uid="uid://bfxs0wc4oi2a6" path="res://Scenes/race_progress_ui.tscn" id="3_wrm1d"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_qxrlw")
+
+[node name="Track" parent="." instance=ExtResource("2_3dryh")]
+
+[node name="Car" parent="." instance=ExtResource("1_ebmjs")]
+position = Vector2(136, 459)
+current_player = null
+metadata/_edit_lock_ = true
+
+[node name="Car2" parent="." instance=ExtResource("1_ebmjs")]
+position = Vector2(136.00002, 517)
+current_player = 2
+metadata/_edit_lock_ = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.8
+one_shot = true
+autostart = true
+ignore_time_scale = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+modulate = Color(1, 0.00999999, 0.00999999, 1)
+position = Vector2(640, 360)
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+
+[node name="DistanceCovered" type="CanvasLayer" parent="."]
+
+[node name="RaceProgressUI" parent="DistanceCovered" instance=ExtResource("3_wrm1d")]
+metadata/_edit_use_anchors_ = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

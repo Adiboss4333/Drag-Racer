@@ -1,0 +1,131 @@
+[gd_scene load_steps=6 format=3 uid="uid://cjgdqlovavljt"]
+
+[ext_resource type="Texture2D" uid="uid://d2icgenalwxxd" path="res://Images/Track/Layers/back.png" id="1_xoefw"]
+[ext_resource type="Texture2D" uid="uid://he1otii2tlos" path="res://Images/Track/Layers/buildings.png" id="2_bcua6"]
+[ext_resource type="Texture2D" uid="uid://bij5ujf54d4ea" path="res://Images/Track/Layers/palms.png" id="3_nrliu"]
+[ext_resource type="Texture2D" uid="uid://cuvrr3bmtqvwc" path="res://Images/Track/Layers/highway.png" id="4_mjwvw"]
+[ext_resource type="Texture2D" uid="uid://w0bjq5xw25gn" path="res://Images/Track/Layers/palm-tree.png" id="5_3ypd6"]
+
+[node name="Track" type="Node2D"]
+
+[node name="Mountains" type="Parallax2D" parent="."]
+repeat_size = Vector2(1280, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Mountains"]
+texture_filter = 1
+position = Vector2(640.00006, 308)
+scale = Vector2(5.714286, 3.4333327)
+texture = ExtResource("1_xoefw")
+metadata/_edit_lock_ = true
+
+[node name="Buildings" type="Parallax2D" parent="."]
+repeat_size = Vector2(1280, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Buildings"]
+texture_filter = 1
+position = Vector2(640, 255.00005)
+scale = Vector2(4.9999995, 2.9999998)
+texture = ExtResource("2_bcua6")
+metadata/_edit_lock_ = true
+
+[node name="PalmTrees" type="Parallax2D" parent="."]
+repeat_size = Vector2(1280, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="PalmTrees"]
+position = Vector2(1095, 339.50003)
+scale = Vector2(1.6607144, 1.3791666)
+texture = ExtResource("3_nrliu")
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="PalmTrees"]
+position = Vector2(723.0002, 339.50003)
+scale = Vector2(1.6607144, 1.3791666)
+texture = ExtResource("3_nrliu")
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="PalmTrees"]
+position = Vector2(-20.999756, 339.49997)
+scale = Vector2(1.6607144, 1.3791666)
+texture = ExtResource("3_nrliu")
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="PalmTrees"]
+position = Vector2(351.00027, 339.50003)
+scale = Vector2(1.6607144, 1.3791666)
+texture = ExtResource("3_nrliu")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Highway" type="Parallax2D" parent="."]
+repeat_size = Vector2(1280, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Highway"]
+texture_filter = 1
+position = Vector2(640, 317.5)
+scale = Vector2(1.4285715, 2.1708333)
+texture = ExtResource("4_mjwvw")
+metadata/_edit_lock_ = true
+
+[node name="PalmTrees2" type="Parallax2D" parent="."]
+z_index = 1
+scroll_offset = Vector2(47, 622)
+repeat_size = Vector2(1280, 0)
+repeat_times = 2
+
+[node name="Sprite2D5" type="Sprite2D" parent="PalmTrees2"]
+position = Vector2(2327.9995, -67.5)
+scale = Vector2(1.6607144, 1.3791666)
+texture = ExtResource("3_nrliu")
+
+[node name="Sprite2D6" type="Sprite2D" parent="PalmTrees2"]
+position = Vector2(1956, -67.5)
+scale = Vector2(1.6607144, 1.3791666)
+texture = ExtResource("3_nrliu")
+
+[node name="Sprite2D7" type="Sprite2D" parent="PalmTrees2"]
+position = Vector2(1211.9998, -67.5)
+scale = Vector2(1.6607144, 1.3791666)
+texture = ExtResource("3_nrliu")
+
+[node name="Sprite2D8" type="Sprite2D" parent="PalmTrees2"]
+position = Vector2(1583.9999, -67.5)
+scale = Vector2(1.6607144, 1.3791666)
+texture = ExtResource("3_nrliu")
+flip_h = true
+
+[node name="Sprite2D" type="Sprite2D" parent="PalmTrees2"]
+visible = false
+position = Vector2(22.25, -47.5)
+scale = Vector2(1.0413533, 1.3990384)
+texture = ExtResource("5_3ypd6")
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="PalmTrees2"]
+visible = false
+position = Vector2(1229, 97)
+rotation = -0.2617994
+scale = Vector2(1.4009472, 1.3644803)
+texture = ExtResource("5_3ypd6")
+offset = Vector2(-22, -104)
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="PalmTrees2"]
+visible = false
+position = Vector2(510, -42.5)
+scale = Vector2(1.18797, 1.3509616)
+texture = ExtResource("5_3ypd6")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="PalmTrees2"]
+visible = false
+position = Vector2(55, 97)
+scale = Vector2(1.0413533, 1.4759616)
+texture = ExtResource("5_3ypd6")
+offset = Vector2(21, -104)
+flip_h = true
+metadata/_edit_lock_ = true

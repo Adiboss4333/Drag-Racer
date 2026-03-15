@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3 uid="uid://c0dm10l3dyfel"]
+
+[ext_resource type="Script" uid="uid://bl1tvqny8fego" path="res://Scripts/car.gd" id="1_go66d"]
+[ext_resource type="PackedScene" uid="uid://bxpenxgmiqw7y" path="res://Scenes/Speedometer.tscn" id="1_wqo35"]
+[ext_resource type="PackedScene" uid="uid://b6ff2cqdfjqiv" path="res://Scenes/CommandTexts.tscn" id="2_1sfmx"]
+[ext_resource type="AudioStream" uid="uid://ca7v3fxdc5xho" path="res://Sounds/engine_idle.mp3" id="2_aky6y"]
+[ext_resource type="AudioStream" uid="uid://baccikd72noo" path="res://Sounds/3-2-1-Go!.mp3" id="3_yi23e"]
+[ext_resource type="AudioStream" uid="uid://c562vu4lnixlc" path="res://Sounds/engine_racing.mp3" id="4_aqss3"]
+[ext_resource type="AudioStream" uid="uid://bvgcvhe7847fu" path="res://Sounds/gear_shift.mp3" id="4_y3wrf"]
+[ext_resource type="PackedScene" uid="uid://c8smytiuh6r2j" path="res://Scenes/car_model.tscn" id="8_y3wrf"]
+
+[node name="Car" type="CharacterBody2D"]
+scale = Vector2(0.6, 0.6)
+script = ExtResource("1_go66d")
+
+[node name="SoundEffects" type="Node" parent="."]
+
+[node name="EngineIdle" type="AudioStreamPlayer" parent="SoundEffects"]
+stream = ExtResource("2_aky6y")
+
+[node name="EngineRev" type="AudioStreamPlayer" parent="SoundEffects"]
+stream = ExtResource("4_aqss3")
+
+[node name="EngineRacing" type="AudioStreamPlayer" parent="SoundEffects"]
+stream = ExtResource("4_aqss3")
+parameters/looping = true
+
+[node name="GearShift" type="AudioStreamPlayer" parent="SoundEffects"]
+stream = ExtResource("4_y3wrf")
+volume_db = 2.5
+
+[node name="TextsAndVisuals" type="CanvasLayer" parent="."]
+
+[node name="CommandTexts" parent="TextsAndVisuals" instance=ExtResource("2_1sfmx")]
+metadata/_edit_use_anchors_ = true
+
+[node name="CountdownSound" type="AudioStreamPlayer" parent="TextsAndVisuals"]
+stream = ExtResource("3_yi23e")
+
+[node name="CountDownTimer" type="Timer" parent="TextsAndVisuals"]
+wait_time = 3.8
+autostart = true
+ignore_time_scale = true
+
+[node name="Speedometer" parent="." instance=ExtResource("1_wqo35")]
+
+[node name="CarModel" parent="." instance=ExtResource("8_y3wrf")]
+rotation = -0.017453292
+scale = Vector2(0.6, 0.6)
+
+[connection signal="timeout" from="TextsAndVisuals/CountDownTimer" to="." method="_on_count_down_timer_timeout"]

@@ -1,0 +1,253 @@
+[gd_scene load_steps=13 format=3 uid="uid://gb2t0uqphmc0"]
+
+[ext_resource type="Texture2D" uid="uid://cmhsvkci63387" path="res://Images/Cars/CartoonCar/car.png" id="1_5a81j"]
+[ext_resource type="Script" uid="uid://dvwll82boudv7" path="res://Scripts/game_menu.gd" id="1_ekb2d"]
+[ext_resource type="FontFile" uid="uid://bkm0ynbygwfyp" path="res://Fonts/Sprintura Demo.otf" id="2_ekb2d"]
+[ext_resource type="Texture2D" uid="uid://d2icgenalwxxd" path="res://Images/Track/Layers/back.png" id="2_fw0i3"]
+[ext_resource type="Texture2D" uid="uid://cltx48imbl1jk" path="res://Images/Cars/mini/mini-full.png" id="3_5a81j"]
+[ext_resource type="Texture2D" uid="uid://cuvrr3bmtqvwc" path="res://Images/Track/Layers/highway.png" id="3_6u3uv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6u3uv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4sb7q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2bm1k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_68yqx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6u3uv"]
+font = ExtResource("2_ekb2d")
+font_size = 38
+font_color = Color(1, 0.7137255, 0.015686275, 1)
+outline_size = 45
+outline_color = Color(0, 0, 0, 1)
+stacked_outline_count = 2
+stacked_shadow_count = 1
+stacked_outline_0/size = 10
+stacked_outline_0/color = Color(1, 0.39215687, 0.011764706, 0.7254902)
+stacked_outline_1/size = 10
+stacked_outline_1/color = Color(1, 0, 0, 0.5411765)
+stacked_shadow_0/offset = Vector2(10, -17)
+stacked_shadow_0/outline_size = 56
+
+[sub_resource type="LabelSettings" id="LabelSettings_4sb7q"]
+font = ExtResource("2_ekb2d")
+font_size = 33
+font_color = Color(1, 0.7137255, 0.015686275, 1)
+outline_size = 45
+outline_color = Color(0, 0, 0, 1)
+stacked_outline_count = 2
+stacked_shadow_count = 1
+stacked_outline_0/size = 10
+stacked_outline_0/color = Color(1, 0.39215687, 0.011764706, 0.7254902)
+stacked_outline_1/size = 10
+stacked_outline_1/color = Color(1, 0, 0, 0.5411765)
+stacked_shadow_0/offset = Vector2(10, -17)
+stacked_shadow_0/outline_size = 56
+
+[node name="GameMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ekb2d")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_fw0i3")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_6u3uv")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Player1Holder" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 145
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/Player1Holder"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="P1Left" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Player1Holder/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_focus_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_pressed_color = Color(0.85882354, 0.27058825, 0.007843138, 1)
+theme_override_colors/font_hover_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 45
+theme_override_fonts/font = ExtResource("2_ekb2d")
+theme_override_font_sizes/font_size = 66
+theme_override_styles/normal = SubResource("StyleBoxEmpty_6u3uv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4sb7q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2bm1k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_68yqx")
+text = "<"
+flat = true
+
+[node name="Car" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/Player1Holder/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_5a81j")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="P1Right" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Player1Holder/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_focus_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_pressed_color = Color(0.85882354, 0.27058825, 0.007843138, 1)
+theme_override_colors/font_hover_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 45
+theme_override_fonts/font = ExtResource("2_ekb2d")
+theme_override_font_sizes/font_size = 66
+theme_override_styles/normal = SubResource("StyleBoxEmpty_6u3uv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4sb7q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2bm1k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_68yqx")
+text = ">"
+flat = true
+
+[node name="Player1" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/Player1Holder"]
+layout_mode = 2
+text = "PLAYER    1"
+label_settings = SubResource("LabelSettings_6u3uv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonHolder" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/separation = 204
+
+[node name="Start" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/ButtonHolder"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_focus_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_pressed_color = Color(0.85882354, 0.27058825, 0.007843138, 1)
+theme_override_colors/font_hover_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 45
+theme_override_fonts/font = ExtResource("2_ekb2d")
+theme_override_font_sizes/font_size = 66
+theme_override_styles/normal = SubResource("StyleBoxEmpty_6u3uv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4sb7q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2bm1k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_68yqx")
+text = "START"
+flat = true
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/ButtonHolder"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_focus_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_pressed_color = Color(0.85882354, 0.27058825, 0.007843138, 1)
+theme_override_colors/font_hover_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 45
+theme_override_fonts/font = ExtResource("2_ekb2d")
+theme_override_font_sizes/font_size = 66
+theme_override_styles/normal = SubResource("StyleBoxEmpty_6u3uv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4sb7q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2bm1k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_68yqx")
+text = "Back
+"
+flat = true
+
+[node name="Player2Holder" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 145
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/Player2Holder"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="P2Left" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Player2Holder/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_focus_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_pressed_color = Color(0.85882354, 0.27058825, 0.007843138, 1)
+theme_override_colors/font_hover_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 45
+theme_override_fonts/font = ExtResource("2_ekb2d")
+theme_override_font_sizes/font_size = 66
+theme_override_styles/normal = SubResource("StyleBoxEmpty_6u3uv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4sb7q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2bm1k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_68yqx")
+text = "<"
+flat = true
+
+[node name="Car2" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/Player2Holder/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("3_5a81j")
+expand_mode = 2
+stretch_mode = 5
+flip_h = true
+
+[node name="P2Right" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Player2Holder/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_focus_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_pressed_color = Color(0.85882354, 0.27058825, 0.007843138, 1)
+theme_override_colors/font_hover_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 45
+theme_override_fonts/font = ExtResource("2_ekb2d")
+theme_override_font_sizes/font_size = 66
+theme_override_styles/normal = SubResource("StyleBoxEmpty_6u3uv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4sb7q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2bm1k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_68yqx")
+text = ">"
+flat = true
+
+[node name="Player2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/Player2Holder"]
+layout_mode = 2
+text = "PLAYER    2"
+label_settings = SubResource("LabelSettings_4sb7q")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Player1Holder/HBoxContainer/P1Left" to="." method="_on_p_1_left_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Player1Holder/HBoxContainer/P1Right" to="." method="_on_p_1_right_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/ButtonHolder/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/ButtonHolder/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Player2Holder/HBoxContainer/P2Left" to="." method="_on_p_2_left_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Player2Holder/HBoxContainer/P2Right" to="." method="_on_p_2_right_pressed"]

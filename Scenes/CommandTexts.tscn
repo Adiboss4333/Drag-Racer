@@ -1,0 +1,90 @@
+[gd_scene load_steps=5 format=3 uid="uid://b6ff2cqdfjqiv"]
+
+[ext_resource type="FontFile" uid="uid://bkm0ynbygwfyp" path="res://Fonts/Sprintura Demo.otf" id="1_6ttyc"]
+[ext_resource type="Script" uid="uid://dm8vapspxtbcp" path="res://Scripts/command_texts.gd" id="1_tkfaa"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_axq8r"]
+font = ExtResource("1_6ttyc")
+font_size = 40
+font_color = Color(1, 0.7137255, 0.015686275, 1)
+outline_size = 45
+outline_color = Color(0, 0, 0, 1)
+stacked_outline_count = 2
+stacked_shadow_count = 1
+stacked_outline_0/size = 10
+stacked_outline_0/color = Color(1, 0.39215687, 0.011764706, 0.7254902)
+stacked_outline_1/size = 10
+stacked_outline_1/color = Color(1, 0, 0, 0.5411765)
+stacked_shadow_0/offset = Vector2(10, -17)
+stacked_shadow_0/outline_size = 56
+
+[sub_resource type="LabelSettings" id="LabelSettings_tkfaa"]
+font = ExtResource("1_6ttyc")
+font_size = 93
+font_color = Color(1, 0.7137255, 0.015686275, 1)
+outline_size = 45
+outline_color = Color(0, 0, 0, 1)
+stacked_outline_count = 2
+stacked_shadow_count = 1
+stacked_outline_0/size = 10
+stacked_outline_0/color = Color(1, 0.39215687, 0.011764706, 0.7254902)
+stacked_outline_1/size = 10
+stacked_outline_1/color = Color(1, 0, 0, 0.5411765)
+stacked_shadow_0/offset = Vector2(10, -17)
+stacked_shadow_0/outline_size = 56
+
+[node name="CommandTexts" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tkfaa")
+
+[node name="GearShiftTextsPl1" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -161.0
+offset_top = 197.0
+offset_right = -709.224
+offset_bottom = -233.45898
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.41887903
+label_settings = SubResource("LabelSettings_axq8r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GearShiftTextsPl2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 763.0
+offset_top = -115.0
+offset_right = 214.776
+offset_bottom = -545.459
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.41887903
+label_settings = SubResource("LabelSettings_axq8r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CountDownText" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -61.0
+offset_bottom = -61.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "3"
+label_settings = SubResource("LabelSettings_tkfaa")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true

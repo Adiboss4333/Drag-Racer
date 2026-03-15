@@ -1,0 +1,88 @@
+[gd_scene load_steps=8 format=3 uid="uid://b1sgyituy1ppl"]
+
+[ext_resource type="FontFile" uid="uid://bkm0ynbygwfyp" path="res://Fonts/Sprintura Demo.otf" id="1_28flt"]
+[ext_resource type="Script" uid="uid://yo7vkkev0ipq" path="res://Scripts/main_menu.gd" id="1_48xlc"]
+[ext_resource type="Texture2D" uid="uid://d2icgenalwxxd" path="res://Images/Track/Layers/back.png" id="2_1ehe0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1ehe0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ce3w2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n45e2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_opfnp"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_48xlc")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_1ehe0")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = -360.0
+offset_right = 185.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 137
+alignment = 1
+
+[node name="Start" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_focus_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_pressed_color = Color(0.85882354, 0.27058825, 0.007843138, 1)
+theme_override_colors/font_hover_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 45
+theme_override_fonts/font = ExtResource("1_28flt")
+theme_override_font_sizes/font_size = 66
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1ehe0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ce3w2")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_n45e2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_opfnp")
+text = "Start"
+flat = true
+
+[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_focus_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_pressed_color = Color(0.85882354, 0.27058825, 0.007843138, 1)
+theme_override_colors/font_hover_color = Color(1, 0.7137255, 0.015686275, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 45
+theme_override_fonts/font = ExtResource("1_28flt")
+theme_override_font_sizes/font_size = 66
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1ehe0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ce3w2")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_n45e2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_opfnp")
+text = "Quit"
+flat = true
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
